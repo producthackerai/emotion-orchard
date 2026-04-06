@@ -95,12 +95,12 @@ export default function App() {
     await fetchTreeLeaves(tree.id)
   }
 
-  async function handleCreateTree(type) {
+  async function handleCreateTree() {
     try {
       const res = await fetch(`${API_BASE}/api/trees`, {
         method: 'POST',
         headers: getAuthHeaders(),
-        body: JSON.stringify({ type }),
+        body: JSON.stringify({}),
       })
       if (!res.ok) return
 
@@ -292,7 +292,7 @@ export default function App() {
               } else if (trees.length > 0) {
                 handleSelectTree(trees[0])
               } else {
-                handleCreateTree('emotion')
+                handleCreateTree()
               }
             }}
           >
@@ -327,6 +327,8 @@ export default function App() {
             Deployed by <a href="https://hiveforge.dev" target="_blank" rel="noopener noreferrer">HiveForge</a>
             {' '}&middot;{' '}
             (Humans Behind the Scenes: <a href="https://www.linkedin.com/in/camfortin/" target="_blank" rel="noopener noreferrer">Cam Fortin</a> and <a href="https://www.linkedin.com/in/jody-roberts/" target="_blank" rel="noopener noreferrer">Jody Roberts</a>)
+            {' '}&middot;{' '}
+            <a href="https://onlydata.club/producthacker" target="_blank" rel="noopener noreferrer">✓ Verified on OnlyData Club</a>
           </p>
         </footer>
       )}
